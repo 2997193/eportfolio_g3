@@ -50,7 +50,7 @@
 
             // campo de centro escolar donde se imparte modulo
             <label for="centro" class="block font-semibold"></label>
-            <input type="text" name="centro" id="centro" value="{{ old('centro', data_get($moduloFormativo, 'centro', $centro)) }}"
+            <input type="text" name="centro" id="centro" value="{{ $centro = config('eportfolio.centro') }}"
                 @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('centro')])>
             @error('centro')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
@@ -65,7 +65,7 @@
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
 
-            <input type="submit" value="Submit">
+            <input type="submit" value="Añadir módulo formativo">
         </form>
     </div>
 </x-layout>
