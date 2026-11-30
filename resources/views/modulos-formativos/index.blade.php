@@ -1,4 +1,8 @@
 <x-layout titulo="Módulos formativos">
+    <a href="{{ route('modulos-formativos.create') }}">
+        <button >Añadir módulo formativo</button>
+    </a>
+    
     <ul class="grid gap-3 sm:grid-cols-2">
     @forelse ($modulosFormativos as $id => $moduloFormativo)
         <x-tarjeta-lista-modulo-formativo :moduloFormativo="$moduloFormativo" :id="$id" />
