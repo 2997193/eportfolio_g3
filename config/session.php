@@ -228,6 +228,6 @@ return [
     |
     */
 
-    'serialization' => env('SESSION_SERIALIZATION', 'php'),
+    'serialization' => 'json',
 
 ];
