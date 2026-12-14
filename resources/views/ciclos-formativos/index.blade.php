@@ -4,7 +4,7 @@
         <div class="mb-6 flex items-center justify-between">
             <h1 class="mb-6 text-3xl font-bold">Ciclos formativos</h1>
             @guest
-            <p href="#" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">Guardar</p>                
+            <p href="#" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">{{$Cantidad ?? 0}}</p>                
             @endguest
             @auth
             <div class="flex items-center justify-end gap-2">
