@@ -1,71 +1,130 @@
 <x-layout>
-    <h1>Nuevo módulo formativo</h1>
-    <div>
-        <form action="{{ route('modulos-formativos.store') }}" method="POST">
-            @csrf
-            // campo de codigo de ciclo
-            <label for="codigo_ciclo" class="block font-semibold"></label>
-            <input type="text" name="codigo_ciclo" id="nomcodigo_ciclobre" value="{{ old('codigo_ciclo') }}"
-                @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo')])>
+    <h1 class="mb-6 text-3xl font-bold">Nuevo módulo formativo</h1>
+
+    <form action="{{ route('modulos-formativos.store') }}"
+          method="POST"
+          class="max-w-md space-y-4 rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
+        @csrf
+
+        @if ($errors->any())
+            <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>
+                            <i class="bi bi-x-circle-fill mt-0.5" aria-hidden="true"></i>
+                            {{ $error }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div>
+            <label for="codigo_ciclo" class="mb-1 block text-sm font-medium text-gray-900">
+                Código de ciclo
+            </label>
+            <input type="text"
+                   name="codigo_ciclo"
+                   id="codigo_ciclo"
+                   value="{{ old('codigo_ciclo') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
             @error('codigo_ciclo')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+        </div>
 
-            // campo de nombre
-            <label for="nombre" class="block font-semibold">Nombre</label>
-            <input type="text" name="nombre" id="nombre" value="{{ old('nombre') }}"
-                @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nombre')])>
+        <div>
+            <label for="nombre" class="mb-1 block text-sm font-medium text-gray-900">
+                Nombre
+            </label>
+            <input type="text"
+                   name="nombre"
+                   id="nombre"
+                   value="{{ old('nombre') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
             @error('nombre')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+        </div>
 
-            // campo de codigo del modulo
-            <label for="codigo" class="block font-semibold"></label>
-            <input type="text" name="codigo" id="codigo" value="{{ old('codigo') }}"
-                @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo')])>
+        <div>
+            <label for="codigo" class="mb-1 block text-sm font-medium text-gray-900">
+                Código del módulo
+            </label>
+            <input type="text"
+                   name="codigo"
+                   id="codigo"
+                   value="{{ old('codigo') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
             @error('codigo')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+        </div>
 
-            // campo de horas totales que tiene modulo
-            <label for="horas_totales" class="block font-semibold"></label>
-            <input type="number" name="horas_totales" id="horas_totales" value="{{ old('horas_totales') }}"
-                @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nomhoras_totalesbre')])>
+        <div>
+            <label for="horas_totales" class="mb-1 block text-sm font-medium text-gray-900">
+                Horas totales
+            </label>
+            <input type="number"
+                   name="horas_totales"
+                   id="horas_totales"
+                   value="{{ old('horas_totales') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
             @error('horas_totales')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+        </div>
 
-            // campo de curso escolar del modulo
-            <label for="curso_escolar" class="block font-semibold"></label>
-            <select name="curso_escolar" id="curso_escolar" value="{{ old('curso_escolar') }}"
-                @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('curso_escolar')])
-            >
+        <div>
+            <label for="curso_escolar" class="mb-1 block text-sm font-medium text-gray-900">
+                Curso escolar
+            </label>
+            <select name="curso_escolar"
+                    id="curso_escolar"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
                 <option value="">seleccione</option>
-                <option value="PRIMERO">Primero</option>
-                <option value="SEGUNDO">Segundo</option>
-            </select>    
+                <option value="PRIMERO" @selected(old('curso_escolar') == 'PRIMERO')>
+                    Primero
+                </option>
+                <option value="SEGUNDO" @selected(old('curso_escolar') == 'SEGUNDO')>
+                    Segundo
+                </option>
+            </select>
             @error('curso_escolar')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+        </div>
 
-            // campo de centro escolar donde se imparte modulo
-            <label for="centro" class="block font-semibold"></label>
-            <input type="text" name="centro" id="centro" value="{{ $centro = config('eportfolio.centro') }}"
-                @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('centro')])>
+        <div>
+            <label for="centro" class="mb-1 block text-sm font-medium text-gray-900">
+                Centro escolar
+            </label>
+            <input type="text"
+                   name="centro"
+                   id="centro"
+                   value="{{ old('centro', config('eportfolio.centro')) }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
             @error('centro')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+        </div>
 
-            // campo de la descripcion del modulo
-            <label for="descripcion" class="block font-semibold"></label>
-            <textarea name="descripcion" id="descripcion" rows="10" cols="30"
-                @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('descripcion')])
-            >{{ old('descripcion') }}</textarea>
+        <div>
+            <label for="descripcion" class="mb-1 block text-sm font-medium text-gray-900">
+                Descripción
+            </label>
+            <textarea name="descripcion"
+                      id="descripcion"
+                      rows="10"
+                      class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">{{ old('descripcion') }}</textarea>
             @error('descripcion')
                 <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
             @enderror
+        </div>
 
-            <input type="submit" value="Añadir módulo formativo">
-        </form>
-    </div>
+        <button type="submit"
+                class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">
+            Añadir módulo formativo
+        </button>
+    </form>
 </x-layout>

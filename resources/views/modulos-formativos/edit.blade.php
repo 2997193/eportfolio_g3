@@ -1,72 +1,109 @@
-<x-layout :id="$id">
-    <h1>Modificar módulo formativo {{ $id }}</h1>
-    <p>{{ $moduloFormativo['nombre'] }}</p>
+<x-layout>
+    <h1 class="mb-6 text-3xl font-bold">Modificar módulo formativo {{ $id }}</h1>
 
-    <form action="{{ route('modulos-formativos.update', $id) }}" method="POST">
+    <form action="{{ route('modulos-formativos.update', ['id' => $id]) }}"
+          method="POST"
+          class="max-w-md space-y-4 rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
         @csrf
         @method('PUT')
-        // campo de codigo de ciclo
-        <label for="codigo_ciclo" class="block font-semibold"></label>
-        <input type="text" name="codigo_ciclo" id="nomcodigo_ciclobre" value="{{ old('codigo_ciclo', $moduloFormativo['codigo_ciclo']) }}"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo_ciclo')])>
-        @error('codigo_ciclo')
-            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-        @enderror
 
-        // campo de nombre
-        <label for="nombre" class="block font-semibold">Nombre</label>
-        <input type="text" name="nombre" id="nombre" value="{{ old('nombre', $moduloFormativo['nombre']) }}"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('nombre')])>
-        @error('nombre')
-            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-        @enderror
+        @if ($errors->any())
+            <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>
+                            <i class="bi bi-x-circle-fill mt-0.5" aria-hidden="true"></i>
+                            {{ $error }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        // campo de codigo del modulo
-        <label for="codigo" class="block font-semibold"></label>
-        <input type="text" name="codigo" id="codigo" value="{{ old('codigo', $moduloFormativo['codigo']) }}"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('codigo')])>
-        @error('codigo')
-            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-        @enderror
+        <div>
+            <label for="codigo_ciclo" class="mb-1 block text-sm font-medium text-gray-900">
+                Código de ciclo
+            </label>
+            <input id="codigo_ciclo"
+                   name="codigo_ciclo"
+                   type="text"
+                   value="{{ old('codigo_ciclo', $cicloCodigo ?? '') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+        </div>
 
-        // campo de horas totales que tiene modulo
-        <label for="horas_totales" class="block font-semibold"></label>
-        <input type="number" name="horas_totales" id="horas_totales" value="{{ old('horas_totales', $moduloFormativo['horas_totales']) }}"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('horas_totales')])>
-        @error('horas_totales')
-            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-        @enderror
+        <div>
+            <label for="nombre" class="mb-1 block text-sm font-medium text-gray-900">
+                Nombre
+            </label>
+            <input id="nombre"
+                   name="nombre"
+                   type="text"
+                   value="{{ old('nombre', $moduloFormativo->nombre ?? $moduloFormativo['nombre'] ?? '') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+        </div>
 
-        // campo de curso escolar del modulo
-        <label for="curso_escolar" class="block font-semibold"></label>
-        <select name="curso_escolar" id="curso_escolar" value="{{ old('curso_escolar', $moduloFormativo['curso_escolar'])  }}"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('curso_escolar')])
-        >
-            <option value="">seleccione</option>
-            <option value="PRIMERO" @selected($moduloFormativo['curso_escolar'] === 'PRIMERO')>Primero</option>
-            <option value="SEGUNDO" @selected($moduloFormativo['curso_escolar'] === 'SEGUNDO')>Segundo</option>
-        </select>    
-        @error('curso_escolar')
-            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-        @enderror
+        <div>
+            <label for="codigo" class="mb-1 block text-sm font-medium text-gray-900">
+                Código
+            </label>
+            <input id="codigo"
+                   name="codigo"
+                   type="text"
+                   value="{{ old('codigo', $moduloFormativo->codigo ?? $moduloFormativo['codigo'] ?? '') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+        </div>
 
-        // campo de centro escolar donde se imparte modulo
-        <label for="centro" class="block font-semibold"></label>
-        <input type="text" name="centro" id="centro" value="{{ old('centro', $moduloFormativo['centro']) }}"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('centro')])>
-        @error('centro')
-            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-        @enderror
+        <div>
+            <label for="horas_totales" class="mb-1 block text-sm font-medium text-gray-900">
+                Horas totales
+            </label>
+            <input id="horas_totales"
+                   name="horas_totales"
+                   type="number"
+                   value="{{ old('horas_totales', $moduloFormativo->horas_totales ?? $moduloFormativo['horas_totales'] ?? '') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+        </div>
 
-        // campo de la descripcion del modulo
-        <label for="descripcion" class="block font-semibold"></label>
-        <textarea name="descripcion" id="descripcion" rows="10" cols="30"
-            @class(['mt-1 w-full rounded border p-2', 'border-red-500' => $errors->has('descripcion')])
-        >{{ old('descripcion', $moduloFormativo['descripcion']) }}</textarea>
-        @error('descripcion')
-            <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
-        @enderror
+        <div>
+            <label for="curso_escolar" class="mb-1 block text-sm font-medium text-gray-900">
+                Curso escolar
+            </label>
+            <select id="curso_escolar"
+                    name="curso_escolar"
+                    class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+                <option value="">Selecciona un curso</option>
+                <option value="PRIMERO" @selected(old('curso_escolar', $moduloFormativo->curso_escolar ?? $moduloFormativo['curso_escolar'] ?? '') == 'PRIMERO')>
+                    PRIMERO
+                </option>
+                <option value="SEGUNDO" @selected(old('curso_escolar', $moduloFormativo->curso_escolar ?? $moduloFormativo['curso_escolar'] ?? '') == 'SEGUNDO')>
+                    SEGUNDO
+                </option>
+            </select>
+        </div>
 
-        <input type="submit" value="Modificar módulo formativo">
+        <div>
+            <label for="centro" class="mb-1 block text-sm font-medium text-gray-900">
+                Centro
+            </label>
+            <input id="centro"
+                   name="centro"
+                   type="text"
+                   value="{{ old('centro', $moduloFormativo->centro ?? $moduloFormativo['centro'] ?? '') }}"
+                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+        </div>
+
+        <div>
+            <label for="descripcion" class="mb-1 block text-sm font-medium text-gray-900">
+                Descripción
+            </label>
+            <textarea id="descripcion"
+                      name="descripcion"
+                      class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">{{ old('descripcion', $moduloFormativo->descripcion ?? $moduloFormativo['descripcion'] ?? '') }}</textarea>
+        </div>
+
+        <button type="submit"
+                class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">
+            Modificar módulo formativo
+        </button>
     </form>
 </x-layout>
