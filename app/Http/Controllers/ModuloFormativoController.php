@@ -34,7 +34,7 @@ class ModuloFormativoController extends Controller
         return view('modulos-formativos.show', [
             'moduloFormativo' => $moduloFormativo,
             'id' => $id,
-            'cicloCodigo' => cicloCodigo,  
+            'cicloCodigo' => $cicloCodigo,  
         ]);
     }
 
