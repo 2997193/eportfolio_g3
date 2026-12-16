@@ -5,21 +5,21 @@
        class="flex h-full flex-col justify-between rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:shadow-md">
         <div>
             <h2 class="mb-3 text-2xl font-semibold leading-8 tracking-tight text-gray-900">
-                {{ $moduloFormativo['nombre'] }}
+                {{ $moduloFormativo->nombre }}
             </h2>
 
             <dl class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <div class="flex items-center gap-2">
                     <dt class="text-sm font-medium text-gray-500"><strong>Código</strong></dt>
                     <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">
-                        {{ $moduloFormativo['codigo'] }}
+                        {{ $moduloFormativo->codigo }}
                     </dd>
                 </div>
 
                 <div class="flex items-center gap-2">
                     <dt class="text-sm font-medium text-gray-500"><strong>Código Ciclo Formativo</strong></dt>
                     <dd class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 ring-1 ring-inset ring-blue-600/20">
-                        {{ $moduloFormativo['codigo_ciclo'] }}
+                        {{ $moduloFormativo->codigo_ciclo }}
                     </dd>
                 </div>
             </dl>
