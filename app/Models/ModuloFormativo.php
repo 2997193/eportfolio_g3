@@ -8,6 +8,7 @@ class ModuloFormativo extends Model
 {
     protected $table = 'modulos_formativos';
     protected $fillable = [
+        'ciclo_formativo_id',
         'codigo_ciclo',
         'nombre',
         'codigo',
