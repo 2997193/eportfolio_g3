@@ -30,7 +30,7 @@ class ModuloFormativoController extends Controller
     public function show(int $id): View
     {
         $moduloFormativo = ModuloFormativo::findOrFail($id);
-        $codigoCiclo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
+        $cicloCodigo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
         return view('modulos-formativos.show', [
             'moduloFormativo' => $moduloFormativo,
             'id' => $id,
