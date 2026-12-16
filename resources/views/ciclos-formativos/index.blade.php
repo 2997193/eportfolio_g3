@@ -3,15 +3,21 @@
     <div class="flex w-full flex-col">
         <div class="mb-6 flex items-center justify-between">
             <h1 class="mb-6 text-3xl font-bold">Ciclos formativos</h1>
+            @guest
+            <p href="#" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">{{$Cantidad ?? 0}}</p>                
+            @endguest
             @auth
+            <div class="flex items-center justify-end gap-2">
+                <p class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">{{ $Cantidad ?? 0 }}</p>
                 <a href="{{ route('ciclos-formativos.create') }}" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">Añadir ciclo formativo</a>
+            </div>
             @endauth
         </div>
         <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
            @foreach ($ciclos as $id => $ciclo)
                 <li>
                     {{--https://laravel.com/docs/13.x/routing#named-routes--}}
-                        <a href="{{ route('ciclos-formativos.show', ['id' => $id]) }}" class="flex h-full flex-col justify-between rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:shadow-md">
+                        <a href="{{ route('ciclos-formativos.show', ['id' => $ciclo->id]) }}" class="flex h-full flex-col justify-between rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:shadow-md">{{-- para que no empiece desde cero no debo usar id del for sino sacar directamente el id desde el modelo --}}
                         <h5 class="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">
                             {{ $ciclo['nombre'] }}
                         </h5>
