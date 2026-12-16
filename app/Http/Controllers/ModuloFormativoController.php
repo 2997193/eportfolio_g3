@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ModuloFormativoRequest;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use App\Models\CicloFormativo;
 use App\Models\ModuloFormativo;
@@ -29,11 +30,11 @@ class ModuloFormativoController extends Controller
     public function show(int $id): View
     {
         $moduloFormativo = ModuloFormativo::findOrFail($id);
-        $codigoCiclo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)->codigo;
+        $codigoCiclo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
         return view('modulos-formativos.show', [
             'moduloFormativo' => $moduloFormativo,
             'id' => $id,
-            'codigoCiclo' => $codigoCiclo,  
+            'cicloCodigo' => cicloCodigo,  
         ]);
     }
 
@@ -42,7 +43,7 @@ class ModuloFormativoController extends Controller
         return view('modulos-formativos.create');
     }
 
-    public function store(ModuloFormativoRequest $request)
+    public function store(ModuloFormativoRequest $request): RedirectResponse
     {
         $datos = $request->validated();
         
@@ -52,15 +53,15 @@ class ModuloFormativoController extends Controller
     public function edit(int $id): View
     {
         $moduloFormativo = ModuloFormativo::findOrFail($id);
-    $codigoCiclo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)->codigo;
+        $cicloCodigo = CicloFormativo::find($moduloFormativo->ciclo_formativo_id)?->codigo;
         return view('modulos-formativos.edit', [
             'moduloFormativo' => $moduloFormativo,
             'id' => $id,
-            'codigoCiclo' => $codigoCiclo,
+            'cicloCodigo' => $cicloCodigo,
         ]);
     }
 
-    public function update(ModuloFormativoRequest $request, int $id)
+    public function update(ModuloFormativoRequest $request, int $id): RedirectResponse
     {
         $moduloFormativo = ModuloFormativo::findOrFail($id);
         $datos = $request->validated();
