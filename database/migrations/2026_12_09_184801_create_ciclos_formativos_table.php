@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('ciclos_formativos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('familia_profesional_id')->constrained('familias_profesionales')->cascadeOnDelete();
+            $table->foreignId('familia_profesional_id');
             $table->tinyText('nombre');
             $table->tinyText('codigo');
             $table->enum('grado', ['basico', 'medio', 'superior']);
