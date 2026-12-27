@@ -10,14 +10,15 @@ use App\Models\FamiliaProfesional;
 class CicloFormativoController extends Controller
 {
     public function index(Request $request){
-        $ciclos= CicloFormativo::with('familia')->get();
-        if ($request->has('grado')) {
-            $grado = $request->input('grado');
-            $ciclos = CicloFormativo::with('familia')->where('grado', $grado)->get();
-            $Cantidad = $ciclos->count();
-        }
+        /* La anterior consulta eralizaba varias, teniendo en cuenta lo que nos indico el profeosr de n+1, he intentado mejorar esta consula, he usado ejemplos de stack overflow */
+        $ciclos = CicloFormativo::with('familia')
+        ->when(
+            $request->filled('grado'),
+            fn ($query) => $query->where('grado', $request->input('grado'))
+        )
+        ->get();
         
-        return view('ciclos-formativos.index', ['ciclos' => $ciclos, 'Cantidad' => $Cantidad ?? $ciclos->count()]);
+        return view('ciclos-formativos.index', ['ciclos' => $ciclos, 'Cantidad' => $ciclos->count()]);
     }
     public function show($id){
         $ciclo = CicloFormativo::with(['familia', 'modulos'])->findOrFail($id);
