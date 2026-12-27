@@ -38,7 +38,7 @@
 
         <div>
             <label for="descripcion" class="mb-1 block text-sm font-medium text-gray-900">Descripción</label>
-            <textarea id="descripcion" name="descripcion" value="{{ old('descripcion') }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300"></textarea>
+            <textarea id="descripcion" name="descripcion" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">{{ old('descripcion') }}</textarea>
         </div>
         
         <button type="submit" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">

@@ -10,27 +10,26 @@ use App\Models\FamiliaProfesional;
 class CicloFormativoController extends Controller
 {
     public function index(Request $request){
-        $ciclos= CicloFormativo::all();
-        if ($request->has('grado')) {
-            $grado = $request->input('grado');
-            $ciclos = CicloFormativo::where('grado', $grado)->get();
-            $Cantidad = $ciclos->count();
-        }
+        /* La anterior consulta eralizaba varias, teniendo en cuenta lo que nos indico el profeosr de n+1, he intentado mejorar esta consula, he usado ejemplos de stack overflow */
+        $ciclos = CicloFormativo::with('familia')
+        ->when(
+            $request->filled('grado'),
+            fn ($query) => $query->where('grado', $request->input('grado'))
+        )
+        ->get();
         
-        return view('ciclos-formativos.index', ['ciclos' => $ciclos, 'Cantidad' => $Cantidad ?? $ciclos->count()]);
+        return view('ciclos-formativos.index', ['ciclos' => $ciclos, 'Cantidad' => $ciclos->count()]);
     }
     public function show($id){
-        $ciclo = CicloFormativo::findorFail($id);
-        $familia = FamiliaProfesional::find($ciclo->familia_profesional_id); 
-        return view('ciclos-formativos.show', ['ciclo' => $ciclo, 'id' => $id, 'familia' => $familia]);
+        $ciclo = CicloFormativo::with(['familia', 'modulos'])->findOrFail($id);
+        return view('ciclos-formativos.show', ['ciclo' => $ciclo, 'id' => $id]);
     }
     public function create(){
         return view('ciclos-formativos.create');
     }
     public function edit($id){
-        $ciclo = CicloFormativo::findorFail($id);
-        $familia = FamiliaProfesional::find($ciclo->familia_profesional_id);
-        return view('ciclos-formativos.edit', ['id' => $id, 'ciclo' => $ciclo, 'familia' => $familia]);
+        $ciclo = CicloFormativo::with('familia')->findOrFail($id);
+        return view('ciclos-formativos.edit', ['id' => $id, 'ciclo' => $ciclo]);
     }
     public function store(CicloFormativoRequest $request){
         $nombre = $request->input('nombre');
