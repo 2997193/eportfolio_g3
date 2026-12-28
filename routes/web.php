@@ -27,15 +27,6 @@ Route::get('/acerca', function () {
     ];
 })->name('acerca');
 
-Route::get('/pruebas', function () {
-   return view('pruebas');
-});
-
-
-Route::get('/prueba-mensaje', function () {
-    return redirect()->route('evidencias.index')->with('mensaje', 'Esto es un mensaje de prueba');
-});
-
 require __DIR__ . '/auth.php';
 require __DIR__ . '/modulos-formativos.php';
 require __DIR__ . '/evidencias.php';
