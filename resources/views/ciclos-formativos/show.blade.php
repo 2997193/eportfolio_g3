@@ -1,74 +1,65 @@
-<x-layout>
-    <div class="flex w-full flex-col">
-        <h1 class="mb-6 text-3xl font-bold">Detalles del ciclo formativo:</h1>
-        <ul class="grid grid-cols-1 gap-6">
-            <li>
-                <div class="flex h-full flex-col justify-between rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:shadow-md">
-                    <h5 class="mb-3 text-2xl font-semibold tracking-tight text-heading leading-8">
-                        {{ $ciclo['nombre'] }}
-                    </h5>
+<x-layout :titulo="$ciclo->nombre" ancho="max-w-3xl">
+    <a href="{{ route('ciclos-formativos.index') }}" class="self-start text-sm font-medium text-gray-900 underline underline-offset-4">← Ciclos formativos</a>
 
-                    <dl class="mt-4 flex flex-col gap-4">
-                        <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-                            <div class="flex items-center gap-2">
-                                <dt class="text-sm font-medium text-body">Código de familia:</dt>
-                                <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo->familia->codigo ?? 'Sin código' }}</dd>
-                            </div>
+    <article class="flex flex-col items-start gap-4 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-sm text-gray-600">{{ $ciclo->codigo }}</span>
+            <span @class([
+                'inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+                'bg-gray-100 text-gray-800 ring-gray-500/10' => $ciclo->grado === 'basico',
+                'bg-green-100 text-green-800 ring-green-600/20' => $ciclo->grado === 'medio',
+                'bg-blue-100 text-blue-800 ring-blue-600/20' => $ciclo->grado === 'superior',
+            ])>{{ ['basico' => 'Básico', 'medio' => 'Medio', 'superior' => 'Superior'][$ciclo->grado] ?? $ciclo->grado }}</span>
+        </div>
+        <h1 class="text-3xl font-bold">{{ $ciclo->nombre }}</h1>
+        <p class="text-sm leading-relaxed text-gray-600">{{ $ciclo->descripcion }}</p>
 
-                            <div class="flex items-center gap-2">
-                                <dt class="text-sm font-medium text-body">Grado:</dt>
-                                <dd @class([
-                                    'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
-                                    'bg-green-100 text-green-800 ring-green-600/20' => ($ciclo['grado'] ?? '') === 'basico',
-                                    'bg-orange-100 text-orange-800 ring-orange-600/20' => ($ciclo['grado'] ?? '') === 'medio',
-                                    'bg-blue-100 text-blue-800 ring-blue-600/20' => ($ciclo['grado'] ?? '') === 'superior',
-                                ])>{{ $ciclo['grado'] }}</dd>
-                            </div>
-                        </div>
+        <dl class="flex flex-wrap gap-x-12 gap-y-4 text-sm">
+            <div>
+                <dt class="font-medium text-gray-500">Familia</dt>
+                <dd class="mt-1">
+                    @if ($ciclo->familia)
+                        <a href="{{ route('familias-profesionales.show', $ciclo->familia->id) }}" class="font-medium underline underline-offset-4">{{ $ciclo->familia->codigo }} · {{ $ciclo->familia->nombre }}</a>
+                    @else
+                        Sin familia
+                    @endif
+                </dd>
+            </div>
+            <div>
+                <dt class="font-medium text-gray-500">Módulos</dt>
+                <dd class="mt-1">{{ $ciclo->modulos->count() }}</dd>
+            </div>
+            <div>
+                <dt class="font-medium text-gray-500">Horas</dt>
+                <dd class="mt-1">{{ $ciclo->modulos->sum('horas_totales') }}</dd>
+            </div>
+        </dl>
+        @auth
+            <a href="{{ route('ciclos-formativos.edit', $id) }}" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium bg-[#cff245] text-black hover:brightness-95">Editar</a>
+        @endauth
+    </article>
 
-                        <div class="flex flex-wrap items-center gap-x-6 gap-y-4"> 
-                            <div class="flex items-center gap-2">
-                                <dt class="text-sm font-medium text-body">Código:</dt>
-                                <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo['codigo'] }}</dd>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <dt class="text-sm font-medium text-body">Nombre de la familia:</dt>
-                                <dd class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-800 ring-1 ring-inset ring-gray-500/10">{{ $ciclo->familia->nombre}}</dd>
-                            </div>                               
-                        </div>
-                     
-                        <div>
-                            <dt class="text-sm font-medium text-body">Descripción:</dt>
-                            <dd class="mt-1 whitespace-pre-line text-body">{{ $ciclo['descripcion'] }}</dd>
-                        </div>
-
-                        <div>
-                            <dt class="mb-2 text-sm font-medium text-body">Módulos del ciclo:</dt>
-                            <ul class="flex flex-col gap-2 text-sm text-gray-600">
-                                @foreach ($ciclo->modulos as $modulo)
-                                    <li class="flex items-start gap-3">
-                                        <i class="bi bi-journal-text shrink-0 text-gray-900" aria-hidden="true"></i>
-                                        <p>{{ $modulo->nombre }}</p>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-
-                    </dl>
-                    <div class="mt-6 flex flex-wrap gap-3 ">
-                        <a href="{{ route('ciclos-formativos.index') }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">
-                            Volver al listado
-                        </a>
-                        {{--https://laravel.com/framework/docs/13.x/routing#required-parameters--}}
-                        @auth
-                        <a href="{{ route('ciclos-formativos.edit', ['id' => $id]) }}" class="inline-flex items-center justify-center bg-[#cff245] px-4 py-2 text-black rounded-xl">
-                            Editar
-                        </a>
-                        @endauth
-                    </div>                    
+    {{-- Los módulos ya vienen cargados: agruparlos aquí no hace más consultas --}}
+    <div class="grid items-start gap-6 md:grid-cols-2">
+        @forelse ($ciclo->modulos->groupBy('curso_escolar') as $curso => $modulos)
+            <section class="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+                <div class="flex items-baseline justify-between gap-4 px-4 py-5 sm:px-6">
+                    <h2 class="text-xl font-bold capitalize">{{ mb_strtolower($curso ?: 'Sin curso') }}</h2>
+                    <span class="text-sm text-gray-600">{{ $modulos->sum('horas_totales') }} h</span>
                 </div>
-            </li>
-        </ul>
+                <ul class="divide-y divide-gray-200 border-t border-gray-200">
+                    @foreach ($modulos as $modulo)
+                        <li>
+                            <a href="{{ route('modulos-formativos.show', $modulo->id) }}" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm text-gray-900 hover:bg-gray-50 sm:px-6">
+                                <span class="flex-1">{{ $modulo->nombre }}</span>
+                                <span class="text-gray-600">{{ $modulo->horas_totales }} h</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </section>
+        @empty
+            <p class="text-sm text-gray-600">Este ciclo no tiene módulos.</p>
+        @endforelse
     </div>
 </x-layout>

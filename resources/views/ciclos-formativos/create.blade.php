@@ -1,49 +1,57 @@
-<x-layout>
-    <h1 class="mb-6 text-3xl font-bold">Nuevo ciclo formativo</h1>
-    <form action="{{ route('ciclos-formativos.store') }}" method="POST" class="max-w-md space-y-4 rounded-3xl border border-gray-200 bg-white p-8 shadow-sm">
+<x-layout titulo="Nuevo ciclo formativo" ancho="max-w-2xl">
+    <h1 class="text-3xl font-bold">Nuevo ciclo formativo</h1>
+
+    <form action="{{ route('ciclos-formativos.store') }}" method="POST" class="flex flex-col gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
         @csrf
-        @if ($errors->any())
-        <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li><i class="bi bi-x-circle-fill mt-0.5" aria-hidden="true"></i> {{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>    
-        @endif        
+
         <div>
-            <label for="nombre" class="mb-1 block text-sm font-medium text-gray-900">Nombre</label>
-            <input id="nombre" name="nombre" type="text" value="{{ old('nombre') }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+            <label for="nombre" class="mb-1 block text-sm font-medium">Nombre</label>
+            <input id="nombre" name="nombre" type="text" value="{{ old('nombre') }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('nombre')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
-            <label for="codigo" class="mb-1 block text-sm font-medium text-gray-900">Código</label>
-            <input id="codigo" name="codigo" type="text" value="{{ old('codigo') }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+            <label for="codigo" class="mb-1 block text-sm font-medium">Código</label>
+            <input id="codigo" name="codigo" type="text" value="{{ old('codigo') }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('codigo')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
-            <label for="codigo_familia" class="mb-1 block text-sm font-medium text-gray-900">Código de familia</label>
-            <input id="codigo_familia" name="codigo_familia" type="text" value="{{ old('codigo_familia') }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
+            <label for="codigo_familia" class="mb-1 block text-sm font-medium">Código de familia</label>
+            <input id="codigo_familia" name="codigo_familia" type="text" value="{{ old('codigo_familia') }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('codigo_familia')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
-        <label for="grado" class="mb-1 block text-sm font-medium text-gray-900">Grado</label>
-        <select id="grado" name="grado" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">
-            <option value="">Selecciona un grado</option>
-            <option value="basico" @selected(old('grado') == 'basico')>basico</option>
-            <option value="medio" @selected(old('grado') == 'medio')>medio</option>
-            <option value="superior" @selected(old('grado') == 'superior')>superior</option>
-        </select>
+            <label for="grado" class="mb-1 block text-sm font-medium">Grado</label>
+            <select id="grado" name="grado" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+                <option value="">Selecciona un grado</option>
+                <option value="basico" @selected(old('grado') == 'basico')>Básico</option>
+                <option value="medio" @selected(old('grado') == 'medio')>Medio</option>
+                <option value="superior" @selected(old('grado') == 'superior')>Superior</option>
+            </select>
+            @error('grado')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
-            <label for="descripcion" class="mb-1 block text-sm font-medium text-gray-900">Descripción</label>
-            <textarea id="descripcion" name="descripcion" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-300">{{ old('descripcion') }}</textarea>
+            <label for="descripcion" class="mb-1 block text-sm font-medium">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="4" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">{{ old('descripcion') }}</textarea>
+            @error('descripcion')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
         </div>
-        
-        <button type="submit" class="bg-[#cff245] px-4 py-2 text-black rounded-xl text-sm font-medium">
-            Añadir ciclo formativo
-        </button>        
+
+        <div class="flex flex-wrap gap-3">
+            <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium bg-[#cff245] text-black hover:brightness-95">Añadir ciclo formativo</button>
+            <a href="{{ route('ciclos-formativos.index') }}" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium border border-gray-300 bg-white text-gray-900 hover:bg-gray-50">Cancelar</a>
+        </div>
     </form>
-
 </x-layout>
