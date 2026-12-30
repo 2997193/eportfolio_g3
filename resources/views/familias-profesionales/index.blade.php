@@ -1,38 +1,25 @@
-<x-layout>
-    <div class="max-w-4xl mx-auto py-12 px-4 text-gray-900">
-        <h1 class="text-3xl font-bold mb-6 text-black">Familias profesionales</h1>
-        
+<x-layout titulo="Familias profesionales">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-bold">Familias profesionales</h1>
+            <p class="mt-1 text-sm text-gray-600">{{ $familiasProfesionales->count() }} familias</p>
+        </div>
         @auth
-            <a href="{{ route('familias-profesionales.create') }}"
-               class="inline-block mb-6 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
-                Añadir familia profesional
-            </a>
+            <a href="{{ route('familias-profesionales.create') }}" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium bg-[#cff245] text-black hover:brightness-95">Añadir familia</a>
         @endauth
+    </div>
 
-        <div class="mb-6">
-            <form action="{{ route('familias-profesionales.index') }}" method="GET" class="flex gap-2">
-                <input 
-                    type="text" 
-                    name="buscar" 
-                    value="{{ request('buscar') }}" 
-                    placeholder="Buscar familia profesional..." 
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm focus:border-blue-500 focus:outline-none"
-                >
-                <button type="submit" 
-                        class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
-                    Buscar
-                </button>
-            </form>
+    <form action="{{ route('familias-profesionales.index') }}" method="GET" role="search" class="flex gap-2">
+        <label for="buscar" class="sr-only">Buscar familia profesional</label>
+        <input id="buscar" name="buscar" type="search" value="{{ request('buscar') }}" placeholder="Buscar familia profesional" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+        <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium border border-gray-300 bg-white text-gray-900 hover:bg-gray-50">Buscar</button>
+    </form>
 
-            <p class="mt-2 text-sm text-gray-600">
-                Mostrando {{ $familiasProfesionales->count() }} familias profesionales
-            </p>
-        </div>
-
-        <div class="space-y-4">
-            @foreach ($familiasProfesionales as $familia)
-                <x-familia-profesional :familia="$familia" :id="$familia->id" />
-            @endforeach
-        </div>
+    <div class="grid gap-3 md:grid-cols-2">
+        @forelse ($familiasProfesionales as $familia)
+            <x-familia-profesional :familia="$familia" :id="$familia->id" />
+        @empty
+            <p class="text-sm text-gray-600">No hay ninguna familia con ese nombre.</p>
+        @endforelse
     </div>
 </x-layout>

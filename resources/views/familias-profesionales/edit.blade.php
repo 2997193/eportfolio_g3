@@ -1,47 +1,37 @@
-<x-layout>
-    <div class="w-full max-w-2xl mx-auto py-10 px-4 text-gray-900">
-        <h1 class="text-3xl font-bold mb-6 text-black">Modificar familia profesional {{ $id }}</h1>
+<x-layout titulo="Modificar familia profesional" ancho="max-w-2xl">
+    <h1 class="text-3xl font-bold">Modificar familia profesional {{ $id }}</h1>
 
+    <form action="{{ route('familias-profesionales.update', $id) }}" method="POST" class="flex flex-col gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        @csrf
+        @method('PUT')
 
-        <form action="{{ route('familias-profesionales.update', $id) }}" method="POST" class="space-y-5 bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-            @csrf
-            @method('PUT')
+        <div>
+            <label for="codigo" class="mb-1 block text-sm font-medium">Código</label>
+            <input id="codigo" name="codigo" type="text" value="{{ old('codigo', $familia->codigo) }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('codigo')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <div>
-                <label for="codigo" class="block text-sm font-semibold text-gray-700 mb-1">Código</label>
-                <input type="text" id="codigo" name="codigo" value="{{ old('codigo', $familia['codigo']) }}"
-                    class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-                @error('codigo')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+        <div>
+            <label for="nombre" class="mb-1 block text-sm font-medium">Nombre</label>
+            <input id="nombre" name="nombre" type="text" value="{{ old('nombre', $familia->nombre) }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('nombre')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <div>
-                <label for="nombre" class="block text-sm font-semibold text-gray-700 mb-1">Nombre</label>
-                <input type="text" id="nombre" name="nombre" value="{{ old('nombre', $familia['nombre']) }}"
-                    class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
-                @error('nombre')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+        <div>
+            <label for="descripcion" class="mb-1 block text-sm font-medium">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="4" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">{{ old('descripcion', $familia->descripcion) }}</textarea>
+            @error('descripcion')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-            <div>
-                <label for="descripcion" class="block text-sm font-semibold text-gray-700 mb-1">Descripción</label>
-                <textarea id="descripcion" name="descripcion" rows="4"
-                    class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">{{ old('descripcion', $familia['descripcion'] ?? '') }}</textarea>
-                @error('descripcion')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="flex items-center gap-4 pt-2">
-                <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer">
-                    Modificar familia profesional
-                </button>
-                <a href="{{ route('familias-profesionales.show', $id) }}" class="rounded-lg border border-gray-300 bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-200">
-                    Cancelar
-                </a>
-            </div>
-        </form>
-    </div>
+        <div class="flex flex-wrap gap-3">
+            <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium bg-[#cff245] text-black hover:brightness-95">Modificar familia profesional</button>
+            <a href="{{ route('familias-profesionales.show', $id) }}" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium border border-gray-300 bg-white text-gray-900 hover:bg-gray-50">Cancelar</a>
+        </div>
+    </form>
 </x-layout>

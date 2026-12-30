@@ -1,11 +1,7 @@
 @props(['familia', 'id'])
 
-<div class="p-4 border border-gray-300 rounded-lg bg-gray-100 text-gray-900 flex justify-between items-center">
-    <div>
-        <span class="text-black font-bold">{{ $familia['codigo'] }}</span> - 
-        <span>{{ $familia['nombre'] }}</span>
-    </div>
-    <a href="{{ route('familias-profesionales.show', $id) }}" class="text-sm font-semibold text-blue-600 underline hover:text-blue-800">
-        Ver detalle
-    </a>
-</div>
+<a href="{{ route('familias-profesionales.show', $id) }}" class="flex min-h-16 items-center gap-4 rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 shadow-sm transition hover:shadow-md">
+    <span class="w-10 shrink-0 font-mono text-xs font-medium">{{ $familia->codigo }}</span>
+    <span class="flex-1 font-medium lowercase first-letter:uppercase">{{ $familia->nombre }}</span>
+    <i class="bi bi-chevron-right text-gray-500" aria-hidden="true"></i>
+</a>
