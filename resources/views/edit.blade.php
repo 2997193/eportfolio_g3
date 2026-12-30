@@ -1,60 +1,59 @@
-<x-layout>
-<div class="max-w-3xl mx-auto p-6 text-gray-900">
-<h1 class="text-2xl font-bold mb-6">Modificar evidencia {{ $id }}</h1>
+<x-layout titulo="Modificar evidencia" ancho="max-w-2xl">
+    <h1 class="text-3xl font-bold">Modificar evidencia {{ $id }}</h1>
 
-<form action="{{ route('evidencias.update', $id ?? 1) }}" method="POST">
-@csrf
-@method('PUT')
+    <form action="{{ route('evidencias.update', $id) }}" method="POST" class="flex flex-col gap-5 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        @csrf
+        @method('PUT')
 
-<div class="mb-4">
-<label for="estudiante_id" class="block text-sm font-medium text-gray-700 mb-1">Estudiante (ID)</label>
-<input type="number" name="estudiante_id" id="estudiante_id" class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 @error('estudiante_id') border-red-500 @enderror" value="{{ old('estudiante_id', $evidencia['estudiante_id'] ?? '') }}">
-@error('estudiante_id')
-<p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-@enderror
-</div>
+        <div>
+            <label for="estudiante_id" class="mb-1 block text-sm font-medium">Estudiante (ID)</label>
+            <input id="estudiante_id" name="estudiante_id" type="number" value="{{ old('estudiante_id', $evidencia->estudiante_id) }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('estudiante_id')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-<div class="mb-4">
-<label for="tarea_id" class="block text-sm font-medium text-gray-700 mb-1">Tarea (ID)</label>
-<input type="number" name="tarea_id" id="tarea_id" class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 @error('tarea_id') border-red-500 @enderror" value="{{ old('tarea_id', $evidencia['tarea_id'] ?? '') }}">
-@error('tarea_id')
-<p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-@enderror
-</div>
+        <div>
+            <label for="tarea_id" class="mb-1 block text-sm font-medium">Tarea (ID)</label>
+            <input id="tarea_id" name="tarea_id" type="number" value="{{ old('tarea_id', $evidencia->tarea_id) }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('tarea_id')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-<div class="mb-4">
-<label for="url" class="block text-sm font-medium text-gray-700 mb-1">Dirección (URL)</label>
-<input type="url" name="url" id="url" class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 @error('url') border-red-500 @enderror" value="{{ old('url', $evidencia['url'] ?? '') }}">
-@error('url')
-<p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-@enderror
-</div>
+        <div>
+            <label for="url" class="mb-1 block text-sm font-medium">Dirección (URL)</label>
+            <input id="url" name="url" type="url" value="{{ old('url', $evidencia->url) }}" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+            @error('url')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-<div class="mb-4">
-<label for="descripcion" class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
-<textarea name="descripcion" id="descripcion" rows="3" class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 @error('descripcion') border-red-500 @enderror">{{ old('descripcion', $evidencia['descripcion'] ?? '') }}</textarea>
-@error('descripcion')
-<p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-@enderror
-</div>
+        <div>
+            <label for="descripcion" class="mb-1 block text-sm font-medium">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="4" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">{{ old('descripcion', $evidencia->descripcion) }}</textarea>
+            @error('descripcion')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-<div class="mb-6">
-<label for="estado_validacion" class="block text-sm font-medium text-gray-700 mb-1">Estado de validación</label>
-<select name="estado_validacion" id="estado_validacion" class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500 @error('estado_validacion') border-red-500 @enderror">
-<option value="pendiente" {{ old('estado_validacion', $evidencia['estado_validacion'] ?? '') == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
-<option value="validada" {{ old('estado_validacion', $evidencia['estado_validacion'] ?? '') == 'validada' ? 'selected' : '' }}>Validada</option>
-<option value="rechazada" {{ old('estado_validacion', $evidencia['estado_validacion'] ?? '') == 'rechazada' ? 'selected' : '' }}>Rechazada</option>
-<option value="asignada" {{ old('estado_validacion', $evidencia['estado_validacion'] ?? '') == 'asignada' ? 'selected' : '' }}>Asignada</option>
-</select>
-@error('estado_validacion')
-<p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-@enderror
-</div>
+        <div>
+            <label for="estado_validacion" class="mb-1 block text-sm font-medium">Estado de validación</label>
+            <select id="estado_validacion" name="estado_validacion" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-[#cff245]">
+                <option value="">Selecciona un estado</option>
+                <option value="pendiente" @selected(old('estado_validacion', $evidencia->estado_validacion) == 'pendiente')>Pendiente</option>
+                <option value="asignada" @selected(old('estado_validacion', $evidencia->estado_validacion) == 'asignada')>Asignada</option>
+                <option value="validada" @selected(old('estado_validacion', $evidencia->estado_validacion) == 'validada')>Validada</option>
+                <option value="rechazada" @selected(old('estado_validacion', $evidencia->estado_validacion) == 'rechazada')>Rechazada</option>
+            </select>
+            @error('estado_validacion')
+                <p class="mt-1 text-sm text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
 
-<button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
-Modificar evidencia
-</button>
-</form>
-</div>
+        <div class="flex flex-wrap gap-3">
+            <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium bg-[#cff245] text-black hover:brightness-95">Modificar evidencia</button>
+            <a href="{{ route('evidencias.show', $id) }}" class="inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-medium border border-gray-300 bg-white text-gray-900 hover:bg-gray-50">Cancelar</a>
+        </div>
+    </form>
 </x-layout>
-
